@@ -2,7 +2,7 @@
 
 
 a = Analysis(
-    ['fixture_xml_generator.py'],
+    ['C:\\fixture_xml_generator\\fixture_xml_generator.py'],
     pathex=[],
     binaries=[],
     datas=[],

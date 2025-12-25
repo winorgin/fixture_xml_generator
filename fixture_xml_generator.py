@@ -2,7 +2,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 import xml.etree.ElementTree as ET
 import os
-
+import datetime
 MATERIAL_MAP = {
     "氧化锆": "Zirk",
     "树脂": "Pmma",
@@ -80,6 +80,8 @@ class App:
         blankDef = ET.SubElement(blankRef, 'BlankDefinition')
         name_el = ET.SubElement(blankDef, 'Name')
         name_el.text = name
+        material_el = ET.SubElement(blankDef, 'material')
+        material_el.text = '1'
         return ET.ElementTree(root)
 
     def generate_xml(self):
@@ -122,9 +124,9 @@ class App:
         mat_code = MATERIAL_MAP.get(material, material)
         name = f"{mat_code}{thickness}-{color}"
         comment = f"{code}-{number}"
-
+        xml_time = datetime.datetime.now().strftime("%Y%m%d")
         tree = self.build_tree(exp, comment, name)
-        default_name = f"{code}-{number}.xml"
+        default_name = f"{xml_time}-{code}-{number}.xml"
         fpath = filedialog.asksaveasfilename(defaultextension='.xml', initialfile=default_name,
                                              filetypes=[('XML files','*.xml'),('All files','*.*')])
         if not fpath:
